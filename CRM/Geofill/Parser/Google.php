@@ -15,7 +15,7 @@ class CRM_Geofill_Parser_Google implements CRM_Geofill_Parser_Interface {
   private $requestSuccess;
 
   public function loadResult(array $data) {
-    $result = CRM_Utils_Array::value('xml', $data);
+    $result = $data['xml'] ?? NULL;
     $this->requestSuccess = (isset($result->status) && (string) $result->status === 'OK');
     $this->parseAddressComponents($result);
   }
@@ -54,7 +54,7 @@ class CRM_Geofill_Parser_Google implements CRM_Geofill_Parser_Interface {
     // help us identity which part of an address we have.
     foreach ($componentType as $type) {
       $type = (string) $type;
-      $fieldName = CRM_Utils_Array::value($type, $this->componentPropertyMap);
+      $fieldName = $this->componentPropertyMap[$type] ?? NULL;
       if ($fieldName) {
         break;
       }
@@ -71,9 +71,9 @@ class CRM_Geofill_Parser_Google implements CRM_Geofill_Parser_Interface {
   }
 
   public function get_county_id() {
-    $countyId = CRM_Utils_Array::value('county_id', $this->addressComponents);
+    $countyId = $this->addressComponents['county_id'] ?? NULL;
     if (!$countyId) {
-      $countyName = CRM_Utils_Array::value('county', $this->addressComponents);
+      $countyName = $this->addressComponents['county'] ?? NULL;
       $stateProvinceId = $this->get_state_province_id();
       if ($countyName && $stateProvinceId) {
         $stateCounties = CRM_Core_PseudoConstant::countyForState($stateProvinceId);
@@ -97,9 +97,9 @@ class CRM_Geofill_Parser_Google implements CRM_Geofill_Parser_Interface {
   }
 
   public function get_country_id() {
-    $countryId = CRM_Utils_Array::value('country_id', $this->addressComponents);
+    $countryId = $this->addressComponents['country_id'] ?? NULL;
     if (!$countryId) {
-      $countryAbbr = CRM_Utils_Array::value('country', $this->addressComponents);
+      $countryAbbr = $this->addressComponents['country'] ?? NULL;
       if ($countryAbbr) {
         $countryId = CRM_Core_PseudoConstant::getKey('CRM_Core_BAO_Address', 'country_id', $countryAbbr);
       }
@@ -120,9 +120,9 @@ class CRM_Geofill_Parser_Google implements CRM_Geofill_Parser_Interface {
   }
 
   public function get_state_province_id() {
-    $stateProvinceId = CRM_Utils_Array::value('state_province_id', $this->addressComponents);
+    $stateProvinceId = $this->addressComponents['state_province_id'] ?? NULL;
     if (!$stateProvinceId) {
-      $stateProvinceAbbr = CRM_Utils_Array::value('state_province', $this->addressComponents);
+      $stateProvinceAbbr = $this->addressComponents['state_province'] ?? NULL;
       $countryId = $this->get_country_id();
       if ($stateProvinceAbbr && $countryId) {
         $statesInCountry = civicrm_api3('address', 'getoptions', array(
