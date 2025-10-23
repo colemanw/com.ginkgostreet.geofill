@@ -54,7 +54,7 @@ class CRM_Geofill_Utils {
       ));
       $label = $api['values']['title'];
     }
-    catch (CiviCRM_API3_Exception $e) {
+    catch (CRM_Core_Exception $e) {
       $label = $name;
     }
     return $label;
