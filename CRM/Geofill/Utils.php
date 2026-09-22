@@ -18,7 +18,7 @@ class CRM_Geofill_Utils {
   public static function getWritableAddressComponents($addressComponents) {
     $policy = Civi::settings()->get('geofill_field_policy');
 
-    $writable = array();
+    $writable = [];
     foreach ($policy as $fieldName => $flag) {
       switch ($flag) {
         case self::POLICY_OVERWRITE:
@@ -48,10 +48,10 @@ class CRM_Geofill_Utils {
    */
   public static function nameToLabel($name) {
     try {
-      $api = civicrm_api3('Address', 'getfield', array(
+      $api = civicrm_api3('Address', 'getfield', [
         'name' => $name,
         'action' => "create",
-      ));
+      ]);
       $label = $api['values']['title'];
     }
     catch (CiviCRM_API3_Exception $e) {

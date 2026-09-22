@@ -21,13 +21,13 @@ class CRM_Geofill_ParserFactory {
     }
 
     if (!$class) {
-      throw new CRM_Core_Exception('No parser class found for geoProvider', 'geofill_no_parser_class', array('geoProvider' => $name));
+      throw new CRM_Core_Exception('No parser class found for geoProvider', 'geofill_no_parser_class', ['geoProvider' => $name]);
     }
 
     $parser = new $class;
     $interfaces = class_implements($parser);
     if (!in_array('CRM_Geofill_Parser_Interface', $interfaces)) {
-      throw new CRM_Core_Exception('Parser class does not implement required interface', 'geofill_parser_class_interface', array('parser_class' => $class));
+      throw new CRM_Core_Exception('Parser class does not implement required interface', 'geofill_parser_class_interface', ['parser_class' => $class]);
     }
     return $parser;
   }
@@ -42,7 +42,7 @@ class CRM_Geofill_ParserFactory {
    *   provider.
    */
   private static function providerToParserClass($provider) {
-    $registry = array();
+    $registry = [];
     CRM_Geofill_Hook::parser($registry);
     return CRM_Utils_Array::value($provider, $registry);
   }

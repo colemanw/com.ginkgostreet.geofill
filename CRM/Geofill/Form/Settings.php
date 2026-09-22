@@ -13,9 +13,9 @@ class CRM_Geofill_Form_Settings extends CRM_Core_Form {
 
   private function getSettingMetaData() {
     if (!$this->settingMetaData) {
-      $result = civicrm_api3('setting', 'getfields', array(
-        'filters' => array('group' => 'com.ginkgostreet.geofill'),
-      ));
+      $result = civicrm_api3('setting', 'getfields', [
+        'filters' => ['group' => 'com.ginkgostreet.geofill'],
+      ]);
       $this->settingMetaData = $result['values'][$this->settingName];
     }
     return $this->settingMetaData;
@@ -29,7 +29,7 @@ class CRM_Geofill_Form_Settings extends CRM_Core_Form {
   }
 
   public function setDefaultValues() {
-    $defaults = array();
+    $defaults = [];
     foreach ($this->getSettingValue() as $key => $value) {
       $fieldName = $this->smartifyFieldName($key);
       $defaults[$fieldName] = $value;
@@ -70,7 +70,7 @@ class CRM_Geofill_Form_Settings extends CRM_Core_Form {
     $fieldNames = array_keys($this->getSettingValue());
     foreach ($fieldNames as $fieldName) {
       $label = CRM_Geofill_Utils::nameToLabel($fieldName);
-      $this->addRadio($this->smartifyFieldName($fieldName), $label, $this->getOptions(), array(), NULL, TRUE);
+      $this->addRadio($this->smartifyFieldName($fieldName), $label, $this->getOptions(), [], NULL, TRUE);
     }
 
     // See comment for $this->smartifyFieldName().
@@ -80,13 +80,13 @@ class CRM_Geofill_Form_Settings extends CRM_Core_Form {
     $settingMetaData = $this->getSettingMetaData();
     $this->assign('helpText', $settingMetaData['help_text']);
 
-    $this->addButtons(array(
-      array(
+    $this->addButtons([
+      [
         'type' => 'submit',
         'name' => ts('Submit'),
         'isDefault' => TRUE,
-      ),
-    ));
+      ],
+    ]);
   }
 
   public function postProcess() {
@@ -97,15 +97,15 @@ class CRM_Geofill_Form_Settings extends CRM_Core_Form {
     });
 
     Civi::settings()->set('geofill_field_policy', $submission['geofill_field_policy']);
-    CRM_Core_Session::setStatus(ts("Changes Saved", array('domain' => 'com.ginkgostreet.geofill')), "Saved", "success");
+    CRM_Core_Session::setStatus(ts("Changes Saved", ['domain' => 'com.ginkgostreet.geofill']), "Saved", "success");
   }
 
   public function getOptions() {
-    return array(
-      CRM_Geofill_Utils::POLICY_IGNORE => ts('Discard', array('domain' => 'com.ginkgostreet.geofill')),
-      CRM_Geofill_Utils::POLICY_FILL => ts('Fill', array('domain' => 'com.ginkgostreet.geofill')),
-      CRM_Geofill_Utils::POLICY_OVERWRITE => ts('Overwrite', array('domain' => 'com.ginkgostreet.geofill')),
-    );
+    return [
+      CRM_Geofill_Utils::POLICY_IGNORE => ts('Discard', ['domain' => 'com.ginkgostreet.geofill']),
+      CRM_Geofill_Utils::POLICY_FILL => ts('Fill', ['domain' => 'com.ginkgostreet.geofill']),
+      CRM_Geofill_Utils::POLICY_OVERWRITE => ts('Overwrite', ['domain' => 'com.ginkgostreet.geofill']),
+    ];
   }
 
 }

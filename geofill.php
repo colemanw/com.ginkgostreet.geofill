@@ -98,14 +98,14 @@ function geofill_civicrm_alterSettingsFolders(&$metaDataFolders = NULL) {
  * @link http://wiki.civicrm.org/confluence/display/CRMDOC/hook_civicrm_navigationMenu
  */
 function geofill_civicrm_navigationMenu(&$menu) {
-  _geofill_civix_insert_navigation_menu($menu, 'Administer/System Settings', array(
-    'label' => ts('Geodata Filler ', array('domain' => 'com.ginkgostreet.geofill')),
+  _geofill_civix_insert_navigation_menu($menu, 'Administer/System Settings', [
+    'label' => ts('Geodata Filler ', ['domain' => 'com.ginkgostreet.geofill']),
     'name' => 'admin_geofill',
     'url' => 'civicrm/admin/geofill',
     'permission' => 'administer CiviCRM',
     'operator' => 'NULL',
     'separator' => 0,
-  ));
+  ]);
   _geofill_civix_navigationMenu($menu);
 }
 
@@ -127,7 +127,7 @@ function geofill_civicrm_geocoderFormat($geoProvider, &$values, $xml) {
     Civi::log()->error($e->getMessage(), $e->getErrorData());
   }
 
-  $parser->loadResult(array('xml' => $xml));
+  $parser->loadResult(['xml' => $xml]);
   if (!$parser->requestSuccessful()) {
     return;
   }
@@ -166,9 +166,9 @@ function geofill_civicrm_buildForm($formName, CRM_Core_Form &$form) {
   $url = CRM_Utils_System::url('civicrm/admin/geofill');
   $form->controller->setDestination($url);
 
-  $message = ts("%1Geodata Filler (com.ginkgostreet.geofill)%2 is installed on this system, providing additional configurations for your geocoding services. To access them, you may either save your changes to this form (you will be redirected to the extension settings screen afterward), or %3go there directly%4, abandoning any changes you've made to this form.", array(1 => '<strong>', 2 => '</strong>', 3 => '<a href="' . $url . '">', 4 => '</a>', 'domain' => 'com.ginkgostreet.geofill'));
-  CRM_Core_Region::instance('page-body')->add(array(
+  $message = ts("%1Geodata Filler (com.ginkgostreet.geofill)%2 is installed on this system, providing additional configurations for your geocoding services. To access them, you may either save your changes to this form (you will be redirected to the extension settings screen afterward), or %3go there directly%4, abandoning any changes you've made to this form.", [1 => '<strong>', 2 => '</strong>', 3 => '<a href="' . $url . '">', 4 => '</a>', 'domain' => 'com.ginkgostreet.geofill']);
+  CRM_Core_Region::instance('page-body')->add([
     'markup' => '<p class="help">' . $message . '</p>',
     'weight' => -10,
-  ));
+  ]);
 }

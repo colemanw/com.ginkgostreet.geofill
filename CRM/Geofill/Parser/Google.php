@@ -2,8 +2,8 @@
 
 class CRM_Geofill_Parser_Google implements CRM_Geofill_Parser_Interface {
 
-  private $addressComponents = array();
-  private $componentPropertyMap = array(
+  private $addressComponents = [];
+  private $componentPropertyMap = [
     // Google component name => address property
     'administrative_area_level_1' => 'state_province',
     'administrative_area_level_2' => 'county',
@@ -11,7 +11,7 @@ class CRM_Geofill_Parser_Google implements CRM_Geofill_Parser_Interface {
     'locality' => 'city',
     'postal_code' => 'postal_code',
     'postal_code_suffix' => 'postal_code_suffix',
-  );
+  ];
   private $requestSuccess;
 
   public function loadResult(array $data) {
@@ -83,7 +83,7 @@ class CRM_Geofill_Parser_Google implements CRM_Geofill_Parser_Interface {
 
         // failing that, try with a sanitized county name
         if (!$countyId) {
-          $cruft = array('County', 'County of');
+          $cruft = ['County', 'County of'];
           $countyName = trim(str_replace($cruft, '', $countyName));
           $countyId = CRM_Utils_Array::key($countyName, $stateCounties);
         }
@@ -125,11 +125,11 @@ class CRM_Geofill_Parser_Google implements CRM_Geofill_Parser_Interface {
       $stateProvinceAbbr = CRM_Utils_Array::value('state_province', $this->addressComponents);
       $countryId = $this->get_country_id();
       if ($stateProvinceAbbr && $countryId) {
-        $statesInCountry = civicrm_api3('address', 'getoptions', array(
+        $statesInCountry = civicrm_api3('address', 'getoptions', [
           'context' => 'abbreviate',
           'country_id' => $countryId,
           'field' => 'state_province_id',
-        ));
+        ]);
         $stateProvinceId = CRM_Utils_Array::key($stateProvinceAbbr, $statesInCountry['values']);
       }
 
